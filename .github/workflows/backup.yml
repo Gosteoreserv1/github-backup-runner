@@ -47,7 +47,7 @@ jobs:
           BACKUP_ALERT_FROM: ${{ secrets.BACKUP_ALERT_FROM }}
           BACKUP_ALERT_EMAIL: ${{ secrets.BACKUP_ALERT_EMAIL }}
         run: python3 run_backup.py
-          keepalive:
+        keepalive:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     permissions:
