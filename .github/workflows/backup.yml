@@ -47,3 +47,16 @@ jobs:
           BACKUP_ALERT_FROM: ${{ secrets.BACKUP_ALERT_FROM }}
           BACKUP_ALERT_EMAIL: ${{ secrets.BACKUP_ALERT_EMAIL }}
         run: python3 run_backup.py
+          keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Keep schedules enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for w in backup.yml deploy-worker.yml; do
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$w/enable"
+          done
